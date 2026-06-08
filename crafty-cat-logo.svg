@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">The Crafty Cat logo</title>
+  <desc id="desc">A round Crafty Cat mark with a stylized cat face and beer glass.</desc>
+  <defs>
+    <linearGradient id="gold" x1="40" y1="24" x2="200" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff4d7"/>
+      <stop offset="0.42" stop-color="#d8ad57"/>
+      <stop offset="1" stop-color="#9d6730"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="112" fill="#17130e" stroke="url(#gold)" stroke-width="10"/>
+  <path d="M66 91 85 48l31 35h8l31-35 19 43c18 12 30 33 30 56 0 42-34 76-76 76h-16c-42 0-76-34-76-76 0-23 12-44 30-56Z" fill="#fff4d7"/>
+  <path d="M85 48 95 91 66 91Z" fill="#d8ad57"/>
+  <path d="M155 48 145 91 174 91Z" fill="#d8ad57"/>
+  <path d="M76 132c10-10 26-10 36 0" fill="none" stroke="#17130e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M128 132c10-10 26-10 36 0" fill="none" stroke="#17130e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M117 145h18l-9 10Z" fill="#17130e"/>
+  <path d="M99 169c14 13 40 13 54 0" fill="none" stroke="#17130e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M169 82h24c10 0 18 8 18 18v54c0 10-8 18-18 18h-24Z" fill="#d8ad57" stroke="#17130e" stroke-width="7"/>
+  <path d="M178 98h14c3 0 6 3 6 6v46c0 3-3 6-6 6h-14Z" fill="#17130e" opacity="0.9"/>
+  <path d="M178 106h13v28h-13Z" fill="#fff4d7" opacity="0.95"/>
+  <path d="M178 133h13v21h-13Z" fill="#d8ad57"/>
+  <path d="M52 204h136" stroke="#d8ad57" stroke-width="8" stroke-linecap="round"/>
+</svg>

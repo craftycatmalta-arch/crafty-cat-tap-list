@@ -1,0 +1,13 @@
+{
+  "name": "crafty-cat-tap-list",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Crafty Cat TV tap-list display and staff editor.",
+  "main": "crafty-cat-server.js",
+  "scripts": {
+    "start": "node crafty-cat-server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

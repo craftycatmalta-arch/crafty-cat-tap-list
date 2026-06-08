@@ -1,0 +1,39 @@
+The Crafty Cat Hosted Setup
+
+Goal:
+- Android TV browser opens the public display page.
+- Staff tablet opens the edit page.
+- The edit page is protected by a staff PIN.
+- The TV updates automatically when staff save changes.
+
+URLs after hosting:
+- TV display: https://YOUR-SITE/display
+- Staff editor: https://YOUR-SITE/edit
+
+Staff PIN:
+- The default PIN is 2468.
+- For a real hosted site, set STAFF_PIN to a private PIN in the hosting service settings.
+
+Hosting requirements:
+- Node.js 20 or newer.
+- Start command:
+  npm start
+- The app uses PORT from the hosting service automatically.
+- Set DATA_DIR to a persistent storage folder if the host offers one.
+
+Important:
+- For a real online deployment, use a host with persistent storage so crafty-cat-beers.json is not reset during redeploys.
+- If using Render with a persistent disk, set DATA_DIR to the disk mount path.
+- If the host does not provide persistent storage, the app will still run, but beer edits may reset after redeploys or restarts.
+
+Android TV setup:
+1. Open the TV web browser.
+2. Go to https://YOUR-SITE/display.
+3. Add it to bookmarks or home screen if the TV allows it.
+4. Put the browser full screen if available.
+
+Tablet setup:
+1. Open the tablet browser.
+2. Go to https://YOUR-SITE/edit.
+3. Enter the staff PIN.
+4. Edit the tap list.

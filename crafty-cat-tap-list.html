@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Crafty Cat Tap List</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11100d;
+      --panel: #1d1a15;
+      --line: #6f5b38;
+      --gold: #d8ad57;
+      --amber: #e07d31;
+      --foam: #fff4d7;
+      --muted: #b8a989;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(216, 173, 87, 0.14), transparent 32rem),
+        linear-gradient(135deg, #11100d 0%, #17130e 55%, #0a0a08 100%);
+      color: var(--foam);
+    }
+
+    button, input { font: inherit; }
+
+    .app { min-height: 100vh; }
+
+    .topbar {
+      position: fixed;
+      z-index: 10;
+      top: 0;
+      right: 0;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.75rem;
+    }
+
+    .topbar button, .editor button {
+      border: 1px solid rgba(216, 173, 87, 0.4);
+      background: rgba(29, 26, 21, 0.88);
+      color: var(--foam);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      cursor: pointer;
+    }
+
+    .topbar button.active, .editor button.primary {
+      background: var(--gold);
+      color: #20160b;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .display {
+      min-height: 100vh;
+      padding: clamp(1.5rem, 2.6vw, 3rem);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: clamp(1rem, 1.8vw, 2rem);
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1.25rem;
+      border-bottom: 2px solid rgba(216, 173, 87, 0.45);
+      padding-bottom: 1rem;
+    }
+
+    .brand-lockup {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1rem, 2vw, 1.6rem);
+    }
+
+    .brand-logo {
+      width: clamp(6.5rem, 12vw, 11rem);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(216, 173, 87, 0.38);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.58);
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      padding: 0.4rem;
+    }
+
+    .cat-mark {
+      width: clamp(4rem, 7vw, 6.5rem);
+      aspect-ratio: 1;
+      border: 2px solid rgba(216, 173, 87, 0.7);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 244, 215, 0.06);
+      box-shadow: inset 0 0 0 0.45rem rgba(216, 173, 87, 0.08);
+      overflow: hidden;
+    }
+
+    .cat-mark img {
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 6vw, 6.8rem);
+      letter-spacing: 0;
+      line-height: 0.9;
+      color: var(--foam);
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin-top: 0.45rem;
+      color: var(--gold);
+      font-size: clamp(1rem, 1.8vw, 1.6rem);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+
+    .brand-stamp {
+      margin-top: 0.25rem;
+      color: var(--muted);
+      font-size: clamp(0.8rem, 1.1vw, 1rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .clock {
+      min-width: 10rem;
+      text-align: right;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.4rem);
+      font-weight: 700;
+    }
+
+    .beer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(0.7rem, 1.2vw, 1.2rem);
+      align-content: stretch;
+    }
+
+    .beer-card {
+      min-height: 0;
+      border: 1px solid rgba(216, 173, 87, 0.34);
+      border-left: 0.5rem solid var(--gold);
+      background: linear-gradient(120deg, rgba(39, 33, 23, 0.94), rgba(22, 19, 15, 0.96));
+      border-radius: 8px;
+      padding: clamp(0.75rem, 1.4vw, 1.25rem);
+      display: grid;
+      grid-template-columns: auto auto 1fr auto;
+      align-items: center;
+      gap: clamp(0.7rem, 1.2vw, 1rem);
+      box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    .tap-number {
+      width: clamp(2.5rem, 4vw, 4.2rem);
+      aspect-ratio: 1;
+      border: 2px solid rgba(216, 173, 87, 0.7);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: clamp(1.1rem, 2vw, 2rem);
+      font-weight: 900;
+    }
+
+    .beer-logo {
+      width: clamp(3rem, 4.2vw, 4.8rem);
+      aspect-ratio: 1;
+      border: 1px solid rgba(216, 173, 87, 0.5);
+      border-radius: 8px;
+      background: rgba(255, 244, 215, 0.08);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: clamp(0.95rem, 1.5vw, 1.35rem);
+      font-weight: 900;
+    }
+
+    .beer-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.3rem;
+      background: rgba(255, 244, 215, 0.92);
+    }
+
+    .beer-logo img + span {
+      display: none;
+    }
+
+    .beer-logo.logo-missing span {
+      display: block;
+    }
+
+    .beer-brand {
+      color: var(--gold);
+    }
+
+    .beer-name {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3vw, 3.3rem);
+      line-height: 0.95;
+      overflow-wrap: anywhere;
+    }
+
+    .beer-meta {
+      margin-top: 0.45rem;
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: clamp(0.85rem, 1.2vw, 1.2rem);
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    .beer-price {
+      color: var(--foam);
+      font-size: clamp(1.5rem, 2.8vw, 3rem);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .beer-card[data-style="stout"], .beer-card[data-style="porter"] { border-left-color: #ece0bd; }
+    .beer-card[data-style="pilsner"], .beer-card[data-style="lager"] { border-left-color: #f3cf6a; }
+    .beer-card[data-style="amber ale"], .beer-card[data-style="red ale"] { border-left-color: var(--amber); }
+    .beer-card[data-style="pale ale"], .beer-card[data-style="ipa"] { border-left-color: #86b86c; }
+
+    .ticker {
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid rgba(216, 173, 87, 0.35);
+      padding-top: 0.8rem;
+    }
+
+    .editor {
+      min-height: 100vh;
+      padding: 5.25rem clamp(1rem, 3vw, 2rem) 2rem;
+      background: #f7f4ed;
+      color: #221a11;
+    }
+
+    .editor-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .editor h2 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+      line-height: 1;
+    }
+
+    .editor p {
+      margin: 0 0 1.25rem;
+      color: #6e604c;
+    }
+
+    .pin-panel {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #dfd1ae;
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 0 1rem 2.5rem rgba(42, 32, 18, 0.12);
+    }
+
+    .pin-form {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .pin-status {
+      min-height: 1.4rem;
+      margin: 0.25rem 0 0;
+      color: #8a2822;
+      font-weight: 800;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .toolbar button {
+      background: #fff;
+      color: #221a11;
+      border-color: #d8c7a1;
+    }
+
+    .toolbar button.primary {
+      background: #221a11;
+      color: #fff7df;
+      border-color: #221a11;
+    }
+
+    .beer-table {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .beer-row {
+      display: grid;
+      grid-template-columns: 4rem minmax(12rem, 1.35fr) minmax(8rem, 0.9fr) minmax(8rem, 0.9fr) minmax(10rem, 1fr) 5rem 6rem 6rem auto;
+      gap: 0.6rem;
+      align-items: end;
+      background: #fff;
+      border: 1px solid #dfd1ae;
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.25rem;
+      color: #6e604c;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #cdbc95;
+      border-radius: 6px;
+      padding: 0.6rem 0.65rem;
+      background: #fffdfa;
+      color: #221a11;
+      font-size: 1rem;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .row-actions button {
+      padding: 0.55rem 0.65rem;
+      background: #fffdfa;
+      color: #221a11;
+      border-color: #d8c7a1;
+    }
+
+    .row-actions button.danger {
+      color: #8a2822;
+      border-color: #e4afa9;
+    }
+
+    .hidden { display: none; }
+
+    body.screen-only .topbar {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .masthead { grid-template-columns: 1fr; }
+      .brand-lockup { grid-template-columns: auto minmax(0, 1fr); }
+      .clock { grid-column: 1 / -1; text-align: left; }
+      .beer-grid { grid-template-columns: 1fr; }
+      .beer-row { grid-template-columns: 1fr 1fr; }
+      .row-actions { grid-column: 1 / -1; justify-content: flex-start; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { left: 0; justify-content: stretch; }
+      .topbar button { flex: 1; }
+      .display { padding-top: 4.7rem; }
+      .brand-lockup { grid-template-columns: 1fr; }
+      .brand-logo { width: min(42vw, 9rem); }
+      .beer-card { grid-template-columns: auto auto 1fr; }
+      .beer-price { grid-column: 3; }
+      .ticker { display: block; }
+      .beer-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <nav class="topbar" aria-label="View controls">
+      <button id="displayMode" class="active" type="button" title="Show the TV display">TV</button>
+      <button id="editMode" type="button" title="Edit beers on tap">Edit</button>
+    </nav>
+
+    <main id="displayView" class="display">
+      <header class="masthead">
+        <div class="brand-lockup">
+          <div class="brand-logo">
+            <img src="crafty-cat-logo-white.png" alt="The Crafty Cat Pub">
+          </div>
+          <div>
+            <h1>The Crafty Cat</h1>
+            <div class="subtitle">Craft beer on tap</div>
+            <div class="brand-stamp">Craft Beer | Cocktails | Restaurant</div>
+          </div>
+        </div>
+        <div class="clock" id="clock"></div>
+      </header>
+
+      <section class="beer-grid" id="beerGrid" aria-live="polite"></section>
+
+      <footer class="ticker">
+        <span>Ask the bar team for tasting notes, cans, bottles, and guest pours.</span>
+        <span>Malta</span>
+      </footer>
+    </main>
+
+    <main id="editorView" class="editor hidden">
+      <section class="pin-panel hidden" id="pinPanel" aria-label="Staff PIN">
+        <h2>Staff PIN</h2>
+        <p>Unlock the editor to update the tap list.</p>
+        <form class="pin-form" id="pinForm">
+          <label>PIN
+            <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password">
+          </label>
+          <button class="primary" type="submit">Unlock Editor</button>
+          <p class="pin-status" id="pinStatus" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="editor-shell" id="editorShell">
+        <h2>Tap List Editor</h2>
+        <p>Add, remove, reorder, and update beers, brands, and logos. In bar mode, changes appear on the TV automatically.</p>
+
+        <div class="toolbar">
+          <button class="primary" id="addBeer" type="button">Add Beer</button>
+          <button id="resetBeers" type="button">Reset Tap List</button>
+          <button id="exportBeers" type="button">Export List</button>
+        </div>
+
+        <section class="beer-table" id="beerTable" aria-label="Editable beers"></section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const storageKey = "crafty-cat-tap-list-v1";
+    const authStorageKey = "crafty-cat-staff-token-v1";
+    const hasServer = location.protocol.startsWith("http");
+    const screenOnly = location.pathname === "/display";
+
+    const defaultBeers = [
+      { tap: 1, name: "Guinness", brand: "Guinness", logo: "", style: "Stout", abv: "", volume: "", price: "" },
+      { tap: 2, name: "Kilkenny", brand: "Kilkenny", logo: "", style: "Red Ale", abv: "", volume: "", price: "" },
+      { tap: 3, name: "Son of a Son", brand: "Son of a Son", logo: "", style: "", abv: "", volume: "", price: "" },
+      { tap: 4, name: "El Fruit Town", brand: "El Fruit Town", logo: "", style: "", abv: "", volume: "", price: "" },
+      { tap: 5, name: "Alazamber", brand: "Alazamber", logo: "", style: "Amber Ale", abv: "", volume: "", price: "" },
+      { tap: 6, name: "Manhar the Pilsner", brand: "Manhar", logo: "", style: "Pilsner", abv: "", volume: "", price: "" },
+      { tap: 7, name: "Stellart Craft", brand: "Stellart Craft", logo: "", style: "", abv: "", volume: "", price: "" },
+      { tap: 8, name: "Alska Strawberry and Lime Cider", brand: "Alska", logo: "", style: "Cider", abv: "", volume: "", price: "" },
+      { tap: 9, name: "Mela Mela Session Pale Ale", brand: "Mela Mela", logo: "", style: "Session Pale Ale", abv: "", volume: "", price: "" }
+    ];
+
+    let beers = loadBeers();
+
+    const displayView = document.querySelector("#displayView");
+    const editorView = document.querySelector("#editorView");
+    const displayMode = document.querySelector("#displayMode");
+    const editMode = document.querySelector("#editMode");
+    const beerGrid = document.querySelector("#beerGrid");
+    const beerTable = document.querySelector("#beerTable");
+    const pinPanel = document.querySelector("#pinPanel");
+    const pinForm = document.querySelector("#pinForm");
+    const pinInput = document.querySelector("#pinInput");
+    const pinStatus = document.querySelector("#pinStatus");
+    const editorShell = document.querySelector("#editorShell");
+
+    let staffToken = sessionStorage.getItem(authStorageKey) || "";
+    let editorUnlocked = !hasServer;
+
+    if (screenOnly) document.body.classList.add("screen-only");
+
+    function loadBeers() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        return Array.isArray(saved) && saved.length ? normaliseBeerList(saved) : structuredClone(defaultBeers);
+      } catch {
+        return structuredClone(defaultBeers);
+      }
+    }
+
+    async function boot() {
+      if (hasServer) {
+        try {
+          const response = await fetch("/api/beers");
+          beers = normaliseBeerList(await response.json());
+          connectEvents();
+          await checkEditorAccess();
+        } catch {
+          beers = loadBeers();
+        }
+      }
+
+      renderDisplay();
+      renderEditor();
+      updateClock();
+      setInterval(updateClock, 30000);
+    }
+
+    async function persistBeers() {
+      localStorage.setItem(storageKey, JSON.stringify(beers));
+      if (hasServer) {
+        const response = await fetch("/api/beers", {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify(beers)
+        });
+
+        if (response.status === 401) {
+          lockEditor("Enter the staff PIN to save changes.");
+          throw new Error("Staff PIN required.");
+        }
+
+        if (!response.ok) throw new Error("Could not save the tap list.");
+      }
+    }
+
+    async function saveBeers() {
+      await persistBeers();
+      renderDisplay();
+      renderEditor();
+    }
+
+    function connectEvents() {
+      const events = new EventSource("/events");
+      events.addEventListener("beers", (event) => {
+        beers = normaliseBeerList(JSON.parse(event.data));
+        localStorage.setItem(storageKey, JSON.stringify(beers));
+        renderDisplay();
+        renderEditor();
+      });
+    }
+
+    function authHeaders(headers = {}) {
+      return staffToken ? { ...headers, Authorization: `Bearer ${staffToken}` } : headers;
+    }
+
+    async function checkEditorAccess() {
+      if (!hasServer) {
+        unlockEditor();
+        return;
+      }
+
+      if (!staffToken) {
+        lockEditor();
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/auth", { headers: authHeaders() });
+        const result = await response.json();
+        result.ok ? unlockEditor() : lockEditor();
+      } catch {
+        lockEditor("Could not check editor access.");
+      }
+    }
+
+    function lockEditor(message = "") {
+      editorUnlocked = false;
+      staffToken = "";
+      sessionStorage.removeItem(authStorageKey);
+      pinPanel.classList.remove("hidden");
+      editorShell.classList.add("hidden");
+      pinStatus.textContent = message;
+    }
+
+    function unlockEditor() {
+      editorUnlocked = true;
+      pinPanel.classList.add("hidden");
+      editorShell.classList.remove("hidden");
+      pinStatus.textContent = "";
+    }
+
+    function renderDisplay() {
+      beerGrid.innerHTML = "";
+      beers
+        .filter((beer) => String(beer.name || "").trim())
+        .sort((a, b) => Number(a.tap) - Number(b.tap))
+        .forEach((beer) => {
+          const normalisedBeer = normaliseBeer(beer);
+          const brand = normalisedBeer.brand || inferBrand(normalisedBeer);
+          const logo = safeLogoSrc(normalisedBeer.logo);
+          const card = document.createElement("article");
+          card.className = "beer-card";
+          card.dataset.style = String(normalisedBeer.style || "").trim().toLowerCase();
+          card.innerHTML = `
+            <div class="tap-number">${escapeHtml(normalisedBeer.tap)}</div>
+            <div class="beer-logo ${logo ? "" : "logo-missing"}" title="${escapeAttr(brand)}">
+              ${logo ? `<img src="${escapeAttr(logo)}" alt="${escapeAttr(brand)} logo" onerror="this.parentElement.classList.add('logo-missing'); this.remove();">` : ""}
+              <span>${escapeHtml(initials(brand || normalisedBeer.name))}</span>
+            </div>
+            <div>
+              <h2 class="beer-name">${escapeHtml(normalisedBeer.name)}</h2>
+              <div class="beer-meta">
+                <span class="beer-brand">${escapeHtml(brand)}</span>
+                <span>${escapeHtml(normalisedBeer.style || "Craft Beer")}</span>
+                ${normalisedBeer.abv ? `<span>${escapeHtml(normalisedBeer.abv)}% ABV</span>` : ""}
+                ${normalisedBeer.volume ? `<span>${escapeHtml(normalisedBeer.volume)}</span>` : ""}
+              </div>
+            </div>
+            <div class="beer-price">${escapeHtml(normalisedBeer.price || "")}</div>
+          `;
+          beerGrid.append(card);
+        });
+    }
+
+    function renderEditor() {
+      beerTable.innerHTML = "";
+      beers
+        .sort((a, b) => Number(a.tap) - Number(b.tap))
+        .forEach((beer, index) => {
+          const row = document.createElement("article");
+          row.className = "beer-row";
+          row.innerHTML = `
+            <label>Tap
+              <input data-field="tap" data-index="${index}" type="number" min="1" max="99" value="${escapeAttr(beer.tap)}">
+            </label>
+            <label>Name
+              <input data-field="name" data-index="${index}" value="${escapeAttr(beer.name)}">
+            </label>
+            <label>Brand
+              <input data-field="brand" data-index="${index}" value="${escapeAttr(beer.brand || inferBrand(beer))}">
+            </label>
+            <label>Style
+              <input data-field="style" data-index="${index}" value="${escapeAttr(beer.style)}">
+            </label>
+            <label>Logo
+              <input data-field="logo" data-index="${index}" placeholder="logos/name.png" value="${escapeAttr(beer.logo || "")}">
+            </label>
+            <label>ABV
+              <input data-field="abv" data-index="${index}" inputmode="decimal" value="${escapeAttr(beer.abv)}">
+            </label>
+            <label>Volume
+              <input data-field="volume" data-index="${index}" value="${escapeAttr(beer.volume)}">
+            </label>
+            <label>Price
+              <input data-field="price" data-index="${index}" value="${escapeAttr(beer.price)}">
+            </label>
+            <div class="row-actions">
+              <button data-action="up" data-index="${index}" type="button" title="Move up">Up</button>
+              <button data-action="down" data-index="${index}" type="button" title="Move down">Down</button>
+              <button class="danger" data-action="remove" data-index="${index}" type="button">Remove</button>
+            </div>
+          `;
+          beerTable.append(row);
+        });
+    }
+
+    function setView(view) {
+      const editing = view === "edit";
+      editorView.classList.toggle("hidden", !editing);
+      displayView.classList.toggle("hidden", editing);
+      editMode.classList.toggle("active", editing);
+      displayMode.classList.toggle("active", !editing);
+      if (editing) checkEditorAccess();
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value).replaceAll("`", "&#096;");
+    }
+
+    function normaliseBeerList(list) {
+      return Array.isArray(list) ? list.map((beer, index) => normaliseBeer(beer, index)) : [];
+    }
+
+    function normaliseBeer(beer, index = 0) {
+      const nextBeer = beer || {};
+      return {
+        tap: Number(nextBeer.tap || index + 1),
+        name: String(nextBeer.name || ""),
+        brand: String(nextBeer.brand || inferBrand(nextBeer)),
+        logo: String(nextBeer.logo || ""),
+        style: String(nextBeer.style || ""),
+        abv: String(nextBeer.abv || ""),
+        volume: String(nextBeer.volume || ""),
+        price: String(nextBeer.price || "")
+      };
+    }
+
+    function inferBrand(beer) {
+      const name = String(beer?.name || "").toLowerCase();
+      if (name.includes("guinness")) return "Guinness";
+      if (name.includes("kilkenny")) return "Kilkenny";
+      if (name.includes("alska")) return "Alska";
+      if (name.includes("mela mela")) return "Mela Mela";
+      if (name.includes("manhar")) return "Manhar";
+      if (name.includes("stellart")) return "Stellart Craft";
+      if (name.includes("alazamber")) return "Alazamber";
+      if (name.includes("fruit")) return "El Fruit Town";
+      if (name.includes("son of")) return "Son of a Son";
+      return String(beer?.brand || beer?.name || "Craft Beer");
+    }
+
+    function initials(value) {
+      const words = String(value || "CC").trim().split(/\s+/).filter(Boolean);
+      return words.slice(0, 2).map((word) => word[0]).join("").toUpperCase() || "CC";
+    }
+
+    function safeLogoSrc(value) {
+      const source = String(value || "").trim();
+      if (!source) return "";
+      const allowed = /^(https?:\/\/|\.{0,2}\/|[a-z0-9_-]+\/|[a-z0-9_-]+\.(svg|png|jpe?g|webp|gif)$)/i;
+      return allowed.test(source) ? source : "";
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.querySelector("#clock").textContent = now.toLocaleString("en-MT", {
+        weekday: "long",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    beerTable.addEventListener("input", (event) => {
+      if (hasServer && !editorUnlocked) return;
+      const field = event.target.dataset.field;
+      const index = Number(event.target.dataset.index);
+      if (!field || Number.isNaN(index)) return;
+      beers[index][field] = field === "tap" ? Number(event.target.value || index + 1) : event.target.value;
+      persistBeers().catch(() => {});
+      renderDisplay();
+    });
+
+    beerTable.addEventListener("click", (event) => {
+      if (hasServer && !editorUnlocked) return;
+      const action = event.target.dataset.action;
+      const index = Number(event.target.dataset.index);
+      if (!action || Number.isNaN(index)) return;
+
+      if (action === "remove") beers.splice(index, 1);
+      if (action === "up" && index > 0) [beers[index - 1], beers[index]] = [beers[index], beers[index - 1]];
+      if (action === "down" && index < beers.length - 1) [beers[index], beers[index + 1]] = [beers[index + 1], beers[index]];
+
+      beers.forEach((beer, beerIndex) => beer.tap = beerIndex + 1);
+      saveBeers().catch(() => {});
+    });
+
+    document.querySelector("#addBeer").addEventListener("click", () => {
+      if (hasServer && !editorUnlocked) return;
+      beers.push({ tap: beers.length + 1, name: "New Beer", brand: "New Beer", logo: "", style: "Craft Beer", abv: "", volume: "", price: "" });
+      saveBeers().catch(() => {});
+    });
+
+    document.querySelector("#resetBeers").addEventListener("click", () => {
+      if (hasServer && !editorUnlocked) return;
+      beers = structuredClone(defaultBeers);
+      saveBeers().catch(() => {});
+    });
+
+    document.querySelector("#exportBeers").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(beers, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "crafty-cat-tap-list.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    displayMode.addEventListener("click", () => setView("display"));
+    editMode.addEventListener("click", () => setView("edit"));
+    pinForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      pinStatus.textContent = "Checking...";
+
+      try {
+        const response = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pin: pinInput.value })
+        });
+        const result = await response.json();
+
+        if (!response.ok || !result.token) {
+          pinStatus.textContent = result.error || "Incorrect PIN.";
+          return;
+        }
+
+        staffToken = result.token;
+        sessionStorage.setItem(authStorageKey, staffToken);
+        pinInput.value = "";
+        unlockEditor();
+      } catch {
+        pinStatus.textContent = "Could not unlock the editor.";
+      }
+    });
+
+    boot();
+    setView(location.pathname === "/edit" ? "edit" : "display");
+  </script>
+</body>
+</html>

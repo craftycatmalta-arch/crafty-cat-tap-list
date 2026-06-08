@@ -1,0 +1,92 @@
+[
+  {
+    "tap": 1,
+    "name": "Guinness",
+    "brand": "Guinness",
+    "logo": "",
+    "style": "Stout",
+    "abv": "",
+    "volume": "",
+    "price": ""
+  },
+  {
+    "tap": 2,
+    "name": "Kilkenny",
+    "brand": "Kilkenny",
+    "logo": "",
+    "style": "Red Ale",
+    "abv": "",
+    "volume": "",
+    "price": ""
+  },
+  {
+    "tap": 3,
+    "name": "Son of a Son",
+    "brand": "Son of a Son",
+    "logo": "",
+    "style": "",
+    "abv": "",
+    "volume": "",
+    "price": ""
+  },
+  {
+    "tap": 4,
+    "name": "El Fruit Town",
+    "brand": "El Fruit Town",
+    "logo": "",
+    "style": "",
+    "abv": "",
+    "volume": "",
+    "price": ""
+  },
+  {
+    "tap": 5,
+    "name": "Alazamber",
+    "brand": "Alazamber",
+    "logo": "",
+    "style": "Amber Ale",
+    "abv": "",
+    "volume": "",
+    "price": ""
+  },
+  {
+    "tap": 6,
+    "name": "Manhar the Pilsner",
+    "brand": "Manhar",
+    "logo": "",
+    "style": "Pilsner",
+    "abv": "",
+    "volume": "",
+    "price": ""
+  },
+  {
+    "tap": 7,
+    "name": "Stellart Craft",
+    "brand": "Stellart Craft",
+    "logo": "",
+    "style": "",
+    "abv": "",
+    "volume": "",
+    "price": ""
+  },
+  {
+    "tap": 8,
+    "name": "Alska Strawberry and Lime Cider",
+    "brand": "Alska",
+    "logo": "",
+    "style": "Cider",
+    "abv": "",
+    "volume": "",
+    "price": ""
+  },
+  {
+    "tap": 9,
+    "name": "Mela Mela Session Pale Ale",
+    "brand": "Mela Mela",
+    "logo": "",
+    "style": "Session Pale Ale",
+    "abv": "",
+    "volume": "",
+    "price": ""
+  }
+]
